@@ -1,0 +1,12 @@
+GroupDescriptorFile 1 
+Title fuzz-seed 
+MeasurementName thickness 
+Class Male 
+Class Female 
+Variables Age Weight 
+Input s01 Male 30 70 
+Input s02 Female 40 60 
+Input s03 Male 50 80 
+Input s04 Female 45 65 
+Input s05 Male 35 75 
+Input s06 Female 55 62 

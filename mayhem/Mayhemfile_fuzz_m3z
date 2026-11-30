@@ -1,0 +1,6 @@
+project: savantenvs/freesurfer
+target: fuzz_m3z
+cmds:
+  - cmd: /mayhem/fuzz_m3z
+    libfuzzer: true
+    timeout: 10

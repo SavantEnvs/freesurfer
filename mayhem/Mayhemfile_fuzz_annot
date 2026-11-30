@@ -1,0 +1,9 @@
+project: savantenvs/freesurfer
+target: fuzz_annot
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_annot/testsuite
+cmds:
+  - cmd: /mayhem/fuzz_annot
+    libfuzzer: true
+    timeout: 10
