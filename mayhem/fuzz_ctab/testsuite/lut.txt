@@ -1,0 +1,4 @@
+#$Id
+0   Unknown       0   0   0   0
+2   Left-Cerebral-White-Matter  245 245 245 0
+3   Left-Cerebral-Cortex  205 62  78  0

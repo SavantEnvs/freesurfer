@@ -1,0 +1,5 @@
+project: savantenvs/freesurfer
+target: add
+cmds:
+  - cmd: /mayhem/fuzz_add
+    libfuzzer: true

@@ -1,0 +1,10 @@
+project: savantenvs/freesurfer
+target: fuzz_mriread_mnc
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_mriread_mnc/testsuite
+cmds:
+  # vol.mnc: a 4x4x2 MINC 1 (netCDF) volume written by mri_convert from the mri_convert_ds seed.
+  - cmd: /mayhem/fuzz_mriread_mnc
+    libfuzzer: true
+    timeout: 10

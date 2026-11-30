@@ -1,0 +1,18 @@
+project: savantenvs/freesurfer
+target: mri_convert_ds
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/mri_convert_ds/testsuite
+cmds:
+  # mri_convert's --downsample (-ds) path (upstream fix fb7d6e85ca): an MGH volume in, downsampled by
+  # 2 on each axis, written to the (writable) working directory. The input is staged under a RELATIVE
+  # filepath (keeps the .mgh suffix mri_convert dispatches on): a filepath under /tmp made every
+  # behavior-testing phase fail before a single exec. MFUZZ_COMPAT_LEVEL: mayhem-fuzz entered a
+  # restart loop (rc 254, "Error running your target") on this large (87 MB) ASan binary although it
+  # runs cleanly under docker --read-only -u 10000; this is the remedy Mayhem's event log suggests.
+  - cmd: /mayhem/mri_convert_fuzz --downsample 2 2 2 @@ ds_out.mgz
+    filepath: ds_input.mgh
+    env:
+      SURFER_SIDEDOOR: '1'
+      MFUZZ_COMPAT_LEVEL: '1'
+    timeout: 20

@@ -1,0 +1,8 @@
+project: savantenvs/freesurfer
+target: xmltohtml
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/xmltohtml/testsuite
+cmds:
+  - cmd: /mayhem/xmlToHtml @@
+    timeout: 10
