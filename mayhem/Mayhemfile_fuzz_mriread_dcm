@@ -1,0 +1,6 @@
+project: savantenvs/freesurfer
+target: fuzz_mriread_dcm
+cmds:
+  - cmd: /mayhem/fuzz_mriread_dcm
+    libfuzzer: true
+    timeout: 10

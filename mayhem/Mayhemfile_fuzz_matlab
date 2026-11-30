@@ -1,0 +1,6 @@
+project: savantenvs/freesurfer
+target: fuzz_matlab
+cmds:
+  - cmd: /mayhem/fuzz_matlab
+    libfuzzer: true
+    timeout: 10

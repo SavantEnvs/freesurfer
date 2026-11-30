@@ -1,0 +1,9 @@
+project: savantenvs/freesurfer
+target: fuzz_transform_lta
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_transform_lta/testsuite
+cmds:
+  - cmd: /mayhem/fuzz_transform_lta
+    libfuzzer: true
+    timeout: 10

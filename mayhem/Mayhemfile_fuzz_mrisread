@@ -1,0 +1,9 @@
+project: savantenvs/freesurfer
+target: fuzz_mrisread
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_mrisread/testsuite
+cmds:
+  - cmd: /mayhem/fuzz_mrisread
+    libfuzzer: true
+    timeout: 10
